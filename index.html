@@ -15,8 +15,19 @@
 	<title>Website with perf issues</title>
 </head>
 
+<!-- Images: Lazy Loading, Format -->
+<!-- Youtube Video: Facade Pattern -->
+<!-- Google Analytics: Veraltet, Google Analytics 4 -->
+
 <body>
-	<iframe width="560" height="315" src="https://www.youtube.com/embed/4QkuvwRftTw" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	<iframe
+		width="560"
+		height="315"
+		src="https://www.youtube-nocookie.com/embed/4QkuvwRftTw"
+		loading="lazy"
+		title="YouTube Video"
+		allowfullscreen>
+	</iframe>
 	<div class="images">
 		<img src="https://via.assets.so/furniture.png?q=95&w=400&h=300&fit=fill&id=1" loading="lazy"/>
 		<img src="https://via.assets.so/furniture.png?q=95&w=400&h=300&fit=fill&id=2" loading="lazy"/>
@@ -41,7 +52,18 @@
 			<h1>Hello</h1>
 		</div>
 		<div class="box">
-			<img src="https://via.assets.so/furniture.png?q=95&w=500&h=300&fit=fill&id=18" />
+			<picture>
+				<source srcset="furniture.avif" type="image/avif">
+				<source srcset="furniture.webp" type="image/webp">
+
+				<img
+					src="furniture.jpg"
+					width="500"
+					height="300"
+					loading="lazy"
+					decoding="async"
+					alt="Furniture">
+			</picture>
 		</div>
 		<div class="box">
 			<h2>Breaking news</h2>
